@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>Brew & Bean | Contact Us</title>
+				<link rel="stylesheet" href="style.css">
+</head>
+	<body>
+
+		<header>
+			<div class="logo">
+				<img src="images/logo.png" alt="Brew and Bean Logo">
+					<h2>BREW & BEAN</h2>
+				</div>
+
+			<nav>
+				<a href="index.html">Home</a>
+				<a href="menu.html">Menu</a>
+				<a href="about.html">About Us</a>
+				<a href="contact.html">Contact Us</a>
+			</nav>
+		</header>
+
+		<main class="contact-page">
+
+			<div class="contact-info">
+				<h1>Contact Us</h1>
+				<img src="images/cafe.jpg" alt="Our coffee shop">
+					<p>
+						<strong>Location:</strong> Muscat, Oman
+					</p>
+					<p>
+						<strong>Email:</strong> hello@brewandbean.com
+					</p>
+				</div>
+
+			<div class="contact-form">
+				<h2>Send us a Message</h2>
+
+				<form id="contactForm">
+
+					<label for="name">Name:</label>
+					<input type="text" id="name" name="name" required="">
+
+						<label for="email">Email:</label>
+						<input type="email" id="email" name="email" required="">
+
+							<label for="message">Message:</label>
+							<textarea id="message" name="message" rows="5" required=""></textarea>
+
+							<button type="submit">Send Message</button>
+
+							<p id="successMessage" style="display:none; color:green; font-size:14px;">
+								Message sent successfully!
+							</p>
+
+						</form>
+			</div>
+
+		</main>
+
+		<footer>
+			<p>© 2026 Brew & Bean. All rights reserved.</p>
+		</footer>
+
+		<script>
+			const form = document.getElementById("contactForm");
+			const message = document.getElementById("successMessage");
+
+			form.addEventListener("submit", function(event) {
+			event.preventDefault();
+
+			if (form.checkValidity()) {
+			message.style.display = "block";
+
+			setTimeout(function() {
+			window.location.href = "thankyou.html";
+			}, 1500);
+			} else {
+			form.reportValidity();
+			}
+			});
+		</script>
+
+	</body>
+</html>
